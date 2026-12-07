@@ -40,4 +40,7 @@ public interface TarefaClient {
 
     @PostMapping("/proximas/notificar")
     void notificarProximasTarefas(@RequestHeader("Authorization") String token);
+
+    @PostMapping("/gerar")
+    TarefaDTOResponse gerarTarefaAI(@RequestBody String prompt, @RequestHeader("Authorization") String token);
 }

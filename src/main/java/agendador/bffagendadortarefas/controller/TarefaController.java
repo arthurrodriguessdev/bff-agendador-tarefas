@@ -1,6 +1,7 @@
 package agendador.bffagendadortarefas.controller;
 
 import agendador.bffagendadortarefas.business.TarefaService;
+import agendador.bffagendadortarefas.business.dto.request.GerarTarefaRequest;
 import agendador.bffagendadortarefas.business.dto.request.TarefaDTORequest;
 import agendador.bffagendadortarefas.business.dto.response.TarefaDTOResponse;
 import agendador.bffagendadortarefas.infraestructure.enums.StatusNotificacaoEnum;
@@ -136,5 +137,22 @@ public class TarefaController {
             @PathVariable Long id,
             @RequestHeader(name = "Authorization", required = false) String token){
         return ResponseEntity.ok(tarefaService.atualizarStatusTarefa(status, id, token));
+    }
+
+    @Operation(summary = "Gerar tarefa com IA", description = "Gera e cadastra uma tarefa a partir de um prompt.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Tarefa criada com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos"),
+            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
+            @ApiResponse(responseCode = "403", description = "Acesso negado"),
+            @ApiResponse(responseCode = "500", description = "Erro interno")
+    })
+    @PostMapping("/gerar")
+    public ResponseEntity<TarefaDTOResponse> gerarTarefaAI(
+            @RequestBody GerarTarefaRequest gerarTarefaRequest,
+            @RequestHeader(name = "Authorization", required = false) String token) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(tarefaService.gerarTarefaAI(gerarTarefaRequest.prompt(), token));
     }
 }

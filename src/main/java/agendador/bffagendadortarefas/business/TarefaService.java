@@ -43,4 +43,8 @@ public class TarefaService {
     public TarefaDTOResponse atualizarStatusTarefa(StatusNotificacaoEnum status, Long id, String token){
         return tarefaClient.atualizarStatusTarefa(status, id, token);
     }
+
+    public TarefaDTOResponse gerarTarefaAI(String prompt, String token){
+        return tarefaClient.gerarTarefaAI(prompt, token);
+    }
 }
