@@ -14,9 +14,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.Duration;
 
 @RestController
 @RequestMapping("/usuarios")
@@ -207,7 +211,21 @@ public class UsuarioController {
     })
     @PostMapping("/login")
     public ResponseEntity<TokenDTO> login(@RequestBody LoginDTORequest loginDTO){
-        return ResponseEntity.ok(usuarioService.login(loginDTO));
+        TokenDTO tokenDTO = usuarioService.login(loginDTO);
+        String accessToken = tokenDTO.accessToken();
+
+        // Criando o cookie para o navegador armazenar
+        ResponseCookie responseCookie = ResponseCookie.from("access_token", accessToken)
+                .httpOnly(true)
+                .secure(false)
+                .path("/")
+                .maxAge(Duration.ofHours(1))
+                .build();
+
+        // Armazenando cookie gerado no navegador
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, responseCookie.toString())
+                .body(tokenDTO);
     }
 
     @Operation(summary = "Consultar CEP", description = "Consulta os dados de endereço correspondentes ao CEP informado.")
