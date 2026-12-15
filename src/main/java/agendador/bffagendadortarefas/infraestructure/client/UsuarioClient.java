@@ -14,41 +14,34 @@ import org.springframework.web.bind.annotation.*;
 @FeignClient(name = "usuario", url = "${spring.client.url.usuario}")
 public interface UsuarioClient {
     @GetMapping("/usuarios")
-    UsuarioDTOResponse buscarUsuarioPorEmail(@RequestParam("email") String email,
-                                             @RequestHeader("Authorization") String token);
+    UsuarioDTOResponse buscarUsuarioPorEmail(@RequestParam("email") String email);
 
     @PostMapping("/usuarios")
     UsuarioDTOResponse salvarUsuario(@RequestBody UsuarioDTORequest usuarioDto);
 
     @GetMapping("/usuarios/{id}")
-    UsuarioDTOResponse buscarUsuario(@PathVariable Long id,
-                                     @RequestHeader("Authorization") String token);
+    UsuarioDTOResponse buscarUsuario(@PathVariable Long id);
 
     @DeleteMapping("/usuarios/{id}")
-    void deletarUsuario(@PathVariable Long id, @RequestHeader("Authorization") String token);
+    void deletarUsuario(@PathVariable Long id);
 
     @PutMapping("/usuarios/{id}")
     UsuarioDTOResponse atualizarDadosUsuario(@PathVariable Long id,
-                                             @RequestBody UsuarioDTORequest usuarioDto,
-                                             @RequestHeader("Authorization") String token);
+                                             @RequestBody UsuarioDTORequest usuarioDto);
 
     @PutMapping("/usuarios/enderecos/{id}")
     EnderecoDTOResponse atualizarDadosEndereco(@PathVariable Long id,
-                                               @RequestBody EnderecoDTORequest enderecoDTO,
-                                               @RequestHeader("Authorization") String token);
+                                               @RequestBody EnderecoDTORequest enderecoDTO);
 
     @PutMapping("/usuarios/telefones/{id}")
     TelefoneDTOResponse atualizarDadosTelefone(@PathVariable Long id,
-                                               @RequestBody TelefoneDTORequest telefoneDTO,
-                                               @RequestHeader("Authorization") String token);
+                                               @RequestBody TelefoneDTORequest telefoneDTO);
 
     @PostMapping("/usuarios/enderecos")
-    EnderecoDTOResponse cadastrarEndereco(@RequestBody EnderecoDTORequest enderecoDTO,
-                                          @RequestHeader("Authorization") String token);
+    EnderecoDTOResponse cadastrarEndereco(@RequestBody EnderecoDTORequest enderecoDTO);
 
     @PostMapping("/usuarios/telefones")
-    TelefoneDTOResponse cadastrarTelefone(@RequestBody TelefoneDTORequest telefoneDTO,
-                                          @RequestHeader("Authorization") String token);
+    TelefoneDTOResponse cadastrarTelefone(@RequestBody TelefoneDTORequest telefoneDTO);
 
     @PostMapping("/usuarios/login")
     String login(@RequestBody LoginDTORequest loginDTO);

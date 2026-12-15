@@ -17,34 +17,33 @@ import java.util.List;
 public class TarefaService {
     private final TarefaClient tarefaClient;
 
-    public TarefaDTOResponse adicionarTarefa(TarefaDTORequest tarefaDTO, String token){
-        return tarefaClient.adicionarTarefa(tarefaDTO, token);
+    public TarefaDTOResponse adicionarTarefa(TarefaDTORequest tarefaDTO){
+        return tarefaClient.adicionarTarefa(tarefaDTO);
     }
 
-    public List<TarefaDTOResponse> buscarTarefasPorEmail(String token){
-        return tarefaClient.buscarTarefasPorEmail(token);
+    public List<TarefaDTOResponse> buscarTarefasPorEmail(){
+        return tarefaClient.buscarTarefasPorEmail();
     }
 
     public List<TarefaDTOResponse> buscarTarefasPorIntervaloDatas(
-            String token,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicio,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFim){
-        return tarefaClient.buscarTarefasPorIntervaloDatas(token, dataInicio, dataFim);
+        return tarefaClient.buscarTarefasPorIntervaloDatas(dataInicio, dataFim);
     }
 
-    public void deletarTarefa(Long id, String token){
-        tarefaClient.deletarTarefa(id, token);
+    public void deletarTarefa(Long id){
+        tarefaClient.deletarTarefa(id);
     }
 
-    public TarefaDTOResponse atualizarDadosTarefa(TarefaDTORequest tarefaDTO, Long id, String token){
-        return tarefaClient.atualizarDadosTarefa(tarefaDTO, id, token);
+    public TarefaDTOResponse atualizarDadosTarefa(TarefaDTORequest tarefaDTO, Long id){
+        return tarefaClient.atualizarDadosTarefa(tarefaDTO, id);
     }
 
-    public TarefaDTOResponse atualizarStatusTarefa(StatusNotificacaoEnum status, Long id, String token){
-        return tarefaClient.atualizarStatusTarefa(status, id, token);
+    public TarefaDTOResponse atualizarStatusTarefa(StatusNotificacaoEnum status, Long id){
+        return tarefaClient.atualizarStatusTarefa(status, id);
     }
 
-    public TarefaDTOResponse gerarTarefaAI(String prompt, String token){
-        return tarefaClient.gerarTarefaAI(prompt, token);
+    public TarefaDTOResponse gerarTarefaAI(String prompt){
+        return tarefaClient.gerarTarefaAI(prompt);
     }
 }

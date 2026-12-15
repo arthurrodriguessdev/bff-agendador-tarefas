@@ -48,9 +48,8 @@ public class TarefaController {
     })
     @PostMapping
     public ResponseEntity<TarefaDTOResponse> adicionarTarefa(
-            @RequestBody TarefaDTORequest tarefaDTO,
-            @RequestHeader(name = "Authorization", required = false) String token){
-        return ResponseEntity.ok(tarefaService.adicionarTarefa(tarefaDTO, token));
+            @RequestBody TarefaDTORequest tarefaDTO){
+        return ResponseEntity.ok(tarefaService.adicionarTarefa(tarefaDTO));
     }
 
     @Operation(summary = "Listar tarefas do usuário", description = "Retorna as tarefas associadas ao usuário autenticado.")
@@ -61,9 +60,8 @@ public class TarefaController {
             @ApiResponse(responseCode = "500", description = "Erro interno")
     })
     @GetMapping
-    public ResponseEntity<List<TarefaDTOResponse>> buscarTarefasPorEmail(
-            @RequestHeader(name = "Authorization", required = false) String token){
-        return ResponseEntity.ok(tarefaService.buscarTarefasPorEmail(token));
+    public ResponseEntity<List<TarefaDTOResponse>> buscarTarefasPorEmail(){
+        return ResponseEntity.ok(tarefaService.buscarTarefasPorEmail());
     }
 
     @Operation(summary = "Buscar tarefas por período", description = "Retorna as tarefas do usuário autenticado cujos eventos estão no intervalo informado. Use dataInicio e dataFim no formato ISO-8601, por exemplo 2026-10-28T10:00:00.")
@@ -76,12 +74,11 @@ public class TarefaController {
     })
     @GetMapping("/eventos")
     public ResponseEntity<List<TarefaDTOResponse>> buscarTarefasPorIntervaloDatas(
-            @RequestHeader(name = "Authorization", required = false) String token,
             @Parameter(description = "Início do intervalo em ISO-8601", example = "2026-10-28T10:00:00")
             @RequestParam("dataInicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicio,
             @Parameter(description = "Fim do intervalo em ISO-8601", example = "2026-10-28T18:00:00")
             @RequestParam("dataFim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFim){
-        return ResponseEntity.ok(tarefaService.buscarTarefasPorIntervaloDatas(token, dataInicio, dataFim));
+        return ResponseEntity.ok(tarefaService.buscarTarefasPorIntervaloDatas(dataInicio, dataFim));
     }
 
     @Operation(summary = "Excluir tarefa", description = "Remove a tarefa identificada pelo ID.")
@@ -95,9 +92,8 @@ public class TarefaController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletarTarefa(
                                               @Parameter(description = "Identificador da tarefa", example = "1")
-                                              @PathVariable Long id,
-                                              @RequestHeader(name = "Authorization", required = false) String token){
-        tarefaService.deletarTarefa(id, token);
+                                              @PathVariable Long id){
+        tarefaService.deletarTarefa(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
@@ -115,9 +111,8 @@ public class TarefaController {
     public ResponseEntity<TarefaDTOResponse> atualizarDadosTarefa(
             @RequestBody TarefaDTORequest tarefaDTO,
             @Parameter(description = "Identificador da tarefa", example = "1")
-            @PathVariable Long id,
-            @RequestHeader(name = "Authorization", required = false) String token){
-        return ResponseEntity.ok(tarefaService.atualizarDadosTarefa(tarefaDTO, id, token));
+            @PathVariable Long id){
+        return ResponseEntity.ok(tarefaService.atualizarDadosTarefa(tarefaDTO, id));
     }
 
     @Operation(summary = "Atualizar status da tarefa", description = "Altera o status da tarefa indicada pelo ID.")
@@ -134,9 +129,8 @@ public class TarefaController {
             @Parameter(description = "Novo status da notificação")
             @RequestParam("status") StatusNotificacaoEnum status,
             @Parameter(description = "Identificador da tarefa", example = "1")
-            @PathVariable Long id,
-            @RequestHeader(name = "Authorization", required = false) String token){
-        return ResponseEntity.ok(tarefaService.atualizarStatusTarefa(status, id, token));
+            @PathVariable Long id){
+        return ResponseEntity.ok(tarefaService.atualizarStatusTarefa(status, id));
     }
 
     @Operation(summary = "Gerar tarefa com IA", description = "Gera e cadastra uma tarefa a partir de um prompt.")
@@ -149,10 +143,9 @@ public class TarefaController {
     })
     @PostMapping("/gerar")
     public ResponseEntity<TarefaDTOResponse> gerarTarefaAI(
-            @RequestBody GerarTarefaRequest gerarTarefaRequest,
-            @RequestHeader(name = "Authorization", required = false) String token) {
+            @RequestBody GerarTarefaRequest gerarTarefaRequest) {
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(tarefaService.gerarTarefaAI(gerarTarefaRequest.prompt(), token));
+                .body(tarefaService.gerarTarefaAI(gerarTarefaRequest.prompt()));
     }
 }

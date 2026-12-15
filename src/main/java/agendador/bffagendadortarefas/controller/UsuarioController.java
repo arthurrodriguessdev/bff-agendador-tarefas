@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.Duration;
 
 @RestController
-@RequestMapping("/usuarios")
+@RequestMapping("/api/v1/usuarios")
 @RequiredArgsConstructor
 @Tag(name = "Usuário", description = "Cadastro e login de usuários")
 @ApiResponse(
@@ -62,11 +62,8 @@ public class UsuarioController {
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioDTOResponse> buscarUsuario(
             @Parameter(description = "ID do usuário", required = true, example = "1")
-            @PathVariable Long id,
-
-            @Parameter(description = "Token de acesso", required = false, example = "Bearer H83798402803...")
-            @RequestHeader(name= "Authorization", required = false) String token){
-        return ResponseEntity.ok(usuarioService.buscarUsuario(id, token));
+            @PathVariable Long id){
+        return ResponseEntity.ok(usuarioService.buscarUsuario(id));
     }
 
     @Operation(
@@ -85,9 +82,8 @@ public class UsuarioController {
     @GetMapping
     public ResponseEntity<UsuarioDTOResponse> buscarUsuarioPorEmail(
             @Parameter(description = "E-mail do usuário", example = "usuario@exemplo.com", required = true)
-            @RequestParam("email") String email,
-            @RequestHeader(name= "Authorization", required = false) String token){
-        return ResponseEntity.ok(usuarioService.buscarUsuarioPorEmail(email, token));
+            @RequestParam("email") String email){
+        return ResponseEntity.ok(usuarioService.buscarUsuarioPorEmail(email));
     }
 
     @Operation(
@@ -105,9 +101,8 @@ public class UsuarioController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletarUsuario(
             @Parameter(description = "Identificador do usuário", example = "1")
-            @PathVariable Long id,
-            @RequestHeader(name= "Authorization", required = false) String token){
-        usuarioService.deletarUsuario(id, token);
+            @PathVariable Long id){
+        usuarioService.deletarUsuario(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
@@ -129,9 +124,8 @@ public class UsuarioController {
     public ResponseEntity<UsuarioDTOResponse> atualizarDadosUsuario(
             @Parameter(description = "Identificador do usuário", example = "1")
             @PathVariable Long id,
-            @RequestBody UsuarioDTORequest usuarioDto,
-            @RequestHeader(name= "Authorization", required = false) String token){
-        return ResponseEntity.ok(usuarioService.atualizarDadosUsuario(usuarioDto, id, token));
+            @RequestBody UsuarioDTORequest usuarioDto){
+        return ResponseEntity.ok(usuarioService.atualizarDadosUsuario(usuarioDto, id));
     }
 
     @Operation(summary = "Atualizar endereço", description = "Atualiza o endereço identificado pelo ID. Requer autenticação.")
@@ -148,9 +142,8 @@ public class UsuarioController {
     public ResponseEntity<EnderecoDTOResponse> atualizarDadosEndereco(
             @Parameter(description = "Identificador do endereço", example = "1")
             @PathVariable Long id,
-            @RequestBody EnderecoDTORequest enderecoDTO,
-            @RequestHeader(name= "Authorization", required = false) String token){
-        return ResponseEntity.ok(usuarioService.atualizarDadosEndereco(id, enderecoDTO, token));
+            @RequestBody EnderecoDTORequest enderecoDTO){
+        return ResponseEntity.ok(usuarioService.atualizarDadosEndereco(id, enderecoDTO));
     }
 
     @Operation(summary = "Atualizar telefone", description = "Atualiza o telefone identificado pelo ID. Requer autenticação.")
@@ -167,9 +160,8 @@ public class UsuarioController {
     public ResponseEntity<TelefoneDTOResponse> atualizarDadosTelefone(
             @Parameter(description = "Identificador do telefone", example = "1")
             @PathVariable Long id,
-            @RequestBody TelefoneDTORequest telefoneDTO,
-            @RequestHeader(name= "Authorization", required = false) String token){
-        return ResponseEntity.ok(usuarioService.atualizarDadosTelefone(id, telefoneDTO, token));
+            @RequestBody TelefoneDTORequest telefoneDTO){
+        return ResponseEntity.ok(usuarioService.atualizarDadosTelefone(id, telefoneDTO));
     }
 
     @Operation(summary = "Cadastrar endereço", description = "Adiciona um endereço ao usuário autenticado.")
@@ -183,8 +175,8 @@ public class UsuarioController {
     @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
     @PostMapping("/enderecos")
     public ResponseEntity<EnderecoDTOResponse> cadastrarEndereco(
-            @RequestBody EnderecoDTORequest enderecoDTO, @RequestHeader(name= "Authorization", required = false) String token){
-        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarEndereco(enderecoDTO, token));
+            @RequestBody EnderecoDTORequest enderecoDTO){
+        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarEndereco(enderecoDTO));
     }
 
     @Operation(summary = "Cadastrar telefone", description = "Adiciona um telefone ao usuário autenticado.")
@@ -198,8 +190,8 @@ public class UsuarioController {
     @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
     @PostMapping("/telefones")
     public ResponseEntity<TelefoneDTOResponse> cadastrarTelefone(
-            @RequestBody TelefoneDTORequest telefoneDTO, @RequestHeader(name= "Authorization", required = false) String token){
-        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarTelefone(telefoneDTO, token));
+            @RequestBody TelefoneDTORequest telefoneDTO){
+        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarTelefone(telefoneDTO));
     }
 
     @Operation(summary = "Autenticar usuário", description = "Valida as credenciais e retorna o token de acesso.")

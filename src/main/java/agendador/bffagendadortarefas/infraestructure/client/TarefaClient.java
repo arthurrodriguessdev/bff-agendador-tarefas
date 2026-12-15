@@ -12,35 +12,30 @@ import java.util.List;
 @FeignClient(name = "tarefa", url = "${spring.client.url.tarefa}")
 public interface TarefaClient {
     @PostMapping()
-    TarefaDTOResponse adicionarTarefa(@RequestBody TarefaDTORequest tarefaDTO,
-                                      @RequestHeader("Authorization") String token);
+    TarefaDTOResponse adicionarTarefa(@RequestBody TarefaDTORequest tarefaDTO);
 
     @GetMapping()
-    List<TarefaDTOResponse> buscarTarefasPorEmail(@RequestHeader("Authorization") String token);
+    List<TarefaDTOResponse> buscarTarefasPorEmail();
 
     @GetMapping("/eventos")
     List<TarefaDTOResponse> buscarTarefasPorIntervaloDatas(
-            @RequestHeader("Authorization") String token,
             @RequestParam("dataInicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicio,
             @RequestParam("dataFim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFim);
 
     @DeleteMapping("/{id}")
-    void deletarTarefa(@PathVariable Long id,
-                       @RequestHeader("Authorization") String token);
+    void deletarTarefa(@PathVariable Long id);
 
     @PutMapping("/{id}")
     TarefaDTOResponse atualizarDadosTarefa(@RequestBody TarefaDTORequest tarefaDTO,
-                                           @PathVariable Long id,
-                                           @RequestHeader("Authorization") String token);
+                                           @PathVariable Long id);
 
     @PatchMapping("/{id}")
     TarefaDTOResponse atualizarStatusTarefa(@RequestParam("status") StatusNotificacaoEnum status,
-                                            @PathVariable Long id,
-                                            @RequestHeader("Authorization") String token);
+                                            @PathVariable Long id);
 
     @PostMapping("/proximas/notificar")
     void notificarProximasTarefas(@RequestHeader("Authorization") String token);
 
     @PostMapping("/gerar")
-    TarefaDTOResponse gerarTarefaAI(@RequestBody String prompt, @RequestHeader("Authorization") String token);
+    TarefaDTOResponse gerarTarefaAI(@RequestBody String prompt);
 }

@@ -18,36 +18,36 @@ public class UsuarioService {
         return usuarioClient.salvarUsuario(usuarioDTO);
     }
 
-    public UsuarioDTOResponse buscarUsuario(Long id, String token){
-        return usuarioClient.buscarUsuario(id, token);
+    public UsuarioDTOResponse buscarUsuario(Long id){
+        return usuarioClient.buscarUsuario(id);
     }
 
-    public UsuarioDTOResponse buscarUsuarioPorEmail(String email, String token){
-        return usuarioClient.buscarUsuarioPorEmail(email, token);
+    public UsuarioDTOResponse buscarUsuarioPorEmail(String email){
+        return usuarioClient.buscarUsuarioPorEmail(email);
     }
 
-    public void deletarUsuario(Long id, String token){
-       usuarioClient.deletarUsuario(id, token);
+    public void deletarUsuario(Long id){
+       usuarioClient.deletarUsuario(id);
     }
 
-    public UsuarioDTOResponse atualizarDadosUsuario(UsuarioDTORequest dto, Long id, String token){
-        return usuarioClient.atualizarDadosUsuario(id, dto, token);
+    public UsuarioDTOResponse atualizarDadosUsuario(UsuarioDTORequest dto, Long id){
+        return usuarioClient.atualizarDadosUsuario(id, dto);
     }
 
-    public EnderecoDTOResponse atualizarDadosEndereco(Long idEndereco, EnderecoDTORequest enderecoDTO, String token){
-        return usuarioClient.atualizarDadosEndereco(idEndereco, enderecoDTO, token);
+    public EnderecoDTOResponse atualizarDadosEndereco(Long idEndereco, EnderecoDTORequest enderecoDTO){
+        return usuarioClient.atualizarDadosEndereco(idEndereco, enderecoDTO);
     }
 
-    public TelefoneDTOResponse atualizarDadosTelefone(Long idTelefone, TelefoneDTORequest telefoneDTO, String token){
-        return usuarioClient.atualizarDadosTelefone(idTelefone, telefoneDTO, token);
+    public TelefoneDTOResponse atualizarDadosTelefone(Long idTelefone, TelefoneDTORequest telefoneDTO){
+        return usuarioClient.atualizarDadosTelefone(idTelefone, telefoneDTO);
     }
 
-    public EnderecoDTOResponse cadastrarEndereco(EnderecoDTORequest enderecoDTO, String token){
-        return usuarioClient.cadastrarEndereco(enderecoDTO, token);
+    public EnderecoDTOResponse cadastrarEndereco(EnderecoDTORequest enderecoDTO){
+        return usuarioClient.cadastrarEndereco(enderecoDTO);
     }
 
-    public TelefoneDTOResponse cadastrarTelefone(TelefoneDTORequest telefoneDTO, String token){
-       return usuarioClient.cadastrarTelefone(telefoneDTO, token);
+    public TelefoneDTOResponse cadastrarTelefone(TelefoneDTORequest telefoneDTO){
+       return usuarioClient.cadastrarTelefone(telefoneDTO);
     }
 
     public TokenDTO login(LoginDTORequest loginDTO){
