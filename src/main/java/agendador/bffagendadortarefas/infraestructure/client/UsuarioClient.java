@@ -1,13 +1,7 @@
 package agendador.bffagendadortarefas.infraestructure.client;
 
-import agendador.bffagendadortarefas.business.dto.request.EnderecoDTORequest;
-import agendador.bffagendadortarefas.business.dto.request.LoginDTORequest;
-import agendador.bffagendadortarefas.business.dto.request.TelefoneDTORequest;
-import agendador.bffagendadortarefas.business.dto.request.UsuarioDTORequest;
-import agendador.bffagendadortarefas.business.dto.response.EnderecoDTOResponse;
-import agendador.bffagendadortarefas.business.dto.response.TelefoneDTOResponse;
-import agendador.bffagendadortarefas.business.dto.response.UsuarioDTOResponse;
-import agendador.bffagendadortarefas.business.dto.response.ViaCepDTO;
+import agendador.bffagendadortarefas.business.dto.request.*;
+import agendador.bffagendadortarefas.business.dto.response.*;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
@@ -44,7 +38,10 @@ public interface UsuarioClient {
     TelefoneDTOResponse cadastrarTelefone(@RequestBody TelefoneDTORequest telefoneDTO);
 
     @PostMapping("/usuarios/login")
-    String login(@RequestBody LoginDTORequest loginDTO);
+    TokenDTOResponse login(@RequestBody LoginDTORequest loginDTO);
+
+    @PostMapping("/usuarios/auth/refresh")
+    TokenDTOResponse refreshToken(@RequestBody RefreshTokenDTORequest refreshTokenDTORequest);
 
     @GetMapping("/usuarios/enderecos/cep")
     ViaCepDTO buscarDadosCep(@RequestParam String cep);

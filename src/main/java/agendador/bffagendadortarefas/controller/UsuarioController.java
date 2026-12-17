@@ -13,14 +13,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.Duration;
 
 @RestController
 @RequestMapping("/api/v1/usuarios")
@@ -202,22 +201,29 @@ public class UsuarioController {
             @ApiResponse(responseCode = "500", description = "Erro interno")
     })
     @PostMapping("/login")
-    public ResponseEntity<TokenDTO> login(@RequestBody LoginDTORequest loginDTO){
-        TokenDTO tokenDTO = usuarioService.login(loginDTO);
-        String accessToken = tokenDTO.accessToken();
+    public ResponseEntity<TokenDTOResponse> login(@RequestBody @Valid LoginDTORequest loginDTO) {
+        TokenDTOResponse response = usuarioService.login(loginDTO);
 
-        // Criando o cookie para o navegador armazenar
-        ResponseCookie responseCookie = ResponseCookie.from("access_token", accessToken)
-                .httpOnly(true)
-                .secure(false)
-                .path("/")
-                .maxAge(Duration.ofHours(1))
-                .build();
+        ResponseCookie accessCookie = usuarioService.criarCookieAccessToken(response.accessToken());
+        ResponseCookie refreshCookie = usuarioService.criarCookieRefreshToken(response.refreshToken());
 
-        // Armazenando cookie gerado no navegador
         return ResponseEntity.ok()
-                .header(HttpHeaders.SET_COOKIE, responseCookie.toString())
-                .body(tokenDTO);
+                .header(HttpHeaders.SET_COOKIE, accessCookie.toString())
+                .header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
+                .body(response);
+    }
+
+    @PostMapping("/auth/refresh")
+    public ResponseEntity<TokenDTOResponse> refreshToken(@RequestBody @Valid RefreshTokenDTORequest request) {
+        TokenDTOResponse response = usuarioService.refreshToken(request);
+
+        ResponseCookie accessCookie = usuarioService.criarCookieAccessToken(response.accessToken());
+        ResponseCookie refreshCookie = usuarioService.criarCookieRefreshToken(response.refreshToken());
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, accessCookie.toString())
+                .header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
+                .body(response);
     }
 
     @Operation(summary = "Consultar CEP", description = "Consulta os dados de endereço correspondentes ao CEP informado.")

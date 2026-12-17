@@ -1,13 +1,13 @@
 package agendador.bffagendadortarefas.business;
 
-import agendador.bffagendadortarefas.business.dto.request.EnderecoDTORequest;
-import agendador.bffagendadortarefas.business.dto.request.LoginDTORequest;
-import agendador.bffagendadortarefas.business.dto.request.TelefoneDTORequest;
-import agendador.bffagendadortarefas.business.dto.request.UsuarioDTORequest;
+import agendador.bffagendadortarefas.business.dto.request.*;
 import agendador.bffagendadortarefas.business.dto.response.*;
 import agendador.bffagendadortarefas.infraestructure.client.UsuarioClient;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Service;
+
+import java.time.Duration;
 
 @Service
 @RequiredArgsConstructor
@@ -50,12 +50,35 @@ public class UsuarioService {
        return usuarioClient.cadastrarTelefone(telefoneDTO);
     }
 
-    public TokenDTO login(LoginDTORequest loginDTO){
-        String token = usuarioClient.login(loginDTO);
-        return new TokenDTO(token);
+    public TokenDTOResponse login(LoginDTORequest loginDTO){
+        return usuarioClient.login(loginDTO);
+    }
+
+    public TokenDTOResponse refreshToken(RefreshTokenDTORequest refreshTokenDTORequest){
+        return usuarioClient.refreshToken(refreshTokenDTORequest);
     }
 
     public ViaCepDTO buscarDadosCep(String cep){
         return usuarioClient.buscarDadosCep(cep);
+    }
+
+    public ResponseCookie criarCookieAccessToken(String accessToken){
+        return ResponseCookie.from("access_token", accessToken)
+                .httpOnly(true)
+                .secure(false)
+                .sameSite("Lax")
+                .path("/")
+                .maxAge(Duration.ofMinutes(10))
+                .build();
+    }
+
+    public ResponseCookie criarCookieRefreshToken(String refreshToken) {
+        return ResponseCookie.from("refresh_token", refreshToken)
+                .httpOnly(true)
+                .secure(false)
+                .sameSite("Lax")
+                .path("/")
+                .maxAge(Duration.ofDays(7))
+                .build();
     }
 }

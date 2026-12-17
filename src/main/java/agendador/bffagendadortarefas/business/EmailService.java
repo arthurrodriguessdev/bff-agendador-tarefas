@@ -2,6 +2,7 @@ package agendador.bffagendadortarefas.business;
 
 import agendador.bffagendadortarefas.business.dto.request.LoginDTORequest;
 import agendador.bffagendadortarefas.business.dto.request.UsuarioDTORequest;
+import agendador.bffagendadortarefas.business.dto.response.TokenDTOResponse;
 import agendador.bffagendadortarefas.business.utils.TokenUtil;
 import agendador.bffagendadortarefas.infraestructure.client.TarefaClient;
 import agendador.bffagendadortarefas.infraestructure.client.UsuarioClient;
@@ -28,11 +29,11 @@ public class EmailService {
 //    @Scheduled(cron = "${cron.notificacao}")
     @Scheduled(fixedDelay = 10000)
     public void enviarEmail() {
-        String token = null;
+        TokenDTOResponse tokenDTOResponse = null;
 
         // Autentica com as credenciais admin para enviar a requisição
         try {
-            token = usuarioClient.login(new LoginDTORequest(emailAdmin, senhaAdmin));
+            tokenDTOResponse = usuarioClient.login(new LoginDTORequest(emailAdmin, senhaAdmin));
         } catch (Exception e) {
             usuarioClient.salvarUsuario(new UsuarioDTORequest(
                     nomeAdmin,
@@ -42,9 +43,9 @@ public class EmailService {
                     null)
             );
 
-            token = usuarioClient.login(new LoginDTORequest(emailAdmin, senhaAdmin));
+            tokenDTOResponse = usuarioClient.login(new LoginDTORequest(emailAdmin, senhaAdmin));
         }
 
-        tarefaClient.notificarProximasTarefas(TokenUtil.formatarToken(token));
+        tarefaClient.notificarProximasTarefas(TokenUtil.formatarToken(tokenDTOResponse.accessToken()));
     }
 }
