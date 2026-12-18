@@ -58,6 +58,10 @@ public class UsuarioService {
         return usuarioClient.refreshToken(refreshTokenDTORequest);
     }
 
+    public ValidateAuthenticationDTOResponse validateAuthentication(){
+        return usuarioClient.validateAuthentication();
+    }
+
     public ViaCepDTO buscarDadosCep(String cep){
         return usuarioClient.buscarDadosCep(cep);
     }

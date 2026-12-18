@@ -45,4 +45,7 @@ public interface UsuarioClient {
 
     @GetMapping("/usuarios/enderecos/cep")
     ViaCepDTO buscarDadosCep(@RequestParam String cep);
+
+    @GetMapping("/usuarios/auth/validate")
+    ValidateAuthenticationDTOResponse validateAuthentication();
 }

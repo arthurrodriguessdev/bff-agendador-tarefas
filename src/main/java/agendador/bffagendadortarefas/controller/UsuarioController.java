@@ -226,6 +226,29 @@ public class UsuarioController {
                 .body(response);
     }
 
+    @GetMapping("/auth/validate")
+    public ResponseEntity<ValidateAuthenticationDTOResponse> validateAuthentication(){
+        ValidateAuthenticationDTOResponse response = usuarioService.validateAuthentication();
+
+        // Usuário NÃO autenticado
+        if(!response.authenticated()){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        // AccessToken ainda válido
+        if(response.accessToken() == null && response.refreshToken() == null){
+            return ResponseEntity.ok().body(response);
+        }
+
+        ResponseCookie accessCookie = usuarioService.criarCookieAccessToken(response.accessToken());
+        ResponseCookie refreshCookie = usuarioService.criarCookieRefreshToken(response.refreshToken());
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, accessCookie.toString())
+                .header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
+                .body(response);
+    }
+
     @Operation(summary = "Consultar CEP", description = "Consulta os dados de endereço correspondentes ao CEP informado.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Dados do CEP retornados"),
