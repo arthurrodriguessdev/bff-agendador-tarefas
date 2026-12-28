@@ -4,7 +4,6 @@ import agendador.bffagendadortarefas.business.TarefaService;
 import agendador.bffagendadortarefas.business.dto.request.GerarTarefaRequest;
 import agendador.bffagendadortarefas.business.dto.request.TarefaDTORequest;
 import agendador.bffagendadortarefas.business.dto.response.TarefaDTOResponse;
-import agendador.bffagendadortarefas.infraestructure.enums.StatusNotificacaoEnum;
 import agendador.bffagendadortarefas.infraestructure.handler.GlobalErrorMessage;
 import agendador.bffagendadortarefas.infraestructure.security.SecurityConfig;
 import io.swagger.v3.oas.annotations.Operation;
@@ -115,22 +114,46 @@ public class TarefaController {
         return ResponseEntity.ok(tarefaService.atualizarDadosTarefa(tarefaDTO, id));
     }
 
-    @Operation(summary = "Atualizar status da tarefa", description = "Altera o status da tarefa indicada pelo ID.")
+    @Operation(
+            summary = "Cancelar tarefa",
+            description = "Altera o status da tarefa de PENDENTE para CANCELADO."
+    )
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Status atualizado"),
-            @ApiResponse(responseCode = "400", description = "Status inválido"),
+            @ApiResponse(responseCode = "204", description = "Tarefa cancelada com sucesso"),
+            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
+            @ApiResponse(responseCode = "403", description = "Acesso negado"),
+            @ApiResponse(responseCode = "404", description = "Tarefa não encontrada"),
+            @ApiResponse(responseCode = "400", description = "Tarefa não está pendente"),
+            @ApiResponse(responseCode = "500", description = "Erro interno")
+    })
+    @PatchMapping("/{id}/cancelar")
+    public ResponseEntity<Void> cancelarTarefa(
+            @Parameter(description = "Identificador da tarefa", example = "1")
+            @PathVariable Long id
+    ){
+        tarefaService.cancelarTarefa(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(
+            summary = "Reativar tarefa",
+            description = "Altera o status da tarefa de CANCELADO para PENDENTE, desde que respeite a antecedência mínima de 1 hora."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Tarefa reativada com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Tarefa não pode ser reativada"),
             @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
             @ApiResponse(responseCode = "403", description = "Acesso negado"),
             @ApiResponse(responseCode = "404", description = "Tarefa não encontrada"),
             @ApiResponse(responseCode = "500", description = "Erro interno")
     })
-    @PatchMapping("/{id}")
-    public ResponseEntity<TarefaDTOResponse> atualizarStatusTarefa(
-            @Parameter(description = "Novo status da notificação")
-            @RequestParam("status") StatusNotificacaoEnum status,
+    @PatchMapping("/{id}/reativar")
+    public ResponseEntity<Void> reativarTarefa(
             @Parameter(description = "Identificador da tarefa", example = "1")
-            @PathVariable Long id){
-        return ResponseEntity.ok(tarefaService.atualizarStatusTarefa(status, id));
+            @PathVariable Long id
+    ){
+        tarefaService.reativarTarefa(id);
+        return ResponseEntity.noContent().build();
     }
 
     @Operation(summary = "Gerar tarefa com IA", description = "Gera e cadastra uma tarefa a partir de um prompt.")
@@ -142,7 +165,7 @@ public class TarefaController {
             @ApiResponse(responseCode = "500", description = "Erro interno")
     })
     @PostMapping("/gerar")
-    public ResponseEntity<TarefaDTOResponse> gerarTarefaAI(
+    public ResponseEntity<List<TarefaDTOResponse>> gerarTarefaAI(
             @RequestBody GerarTarefaRequest gerarTarefaRequest) {
 
         return ResponseEntity.status(HttpStatus.CREATED)

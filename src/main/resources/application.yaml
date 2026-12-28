@@ -13,3 +13,4 @@ admin:
   nome: ${NOME_ADMIN}
 cron:
   notificacao: "*/10 * * * * *"
+secretKey: ${SECRET_KEY_JWT}

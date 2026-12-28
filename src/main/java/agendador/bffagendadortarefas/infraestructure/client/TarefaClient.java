@@ -29,13 +29,15 @@ public interface TarefaClient {
     TarefaDTOResponse atualizarDadosTarefa(@RequestBody TarefaDTORequest tarefaDTO,
                                            @PathVariable Long id);
 
-    @PatchMapping("/{id}")
-    TarefaDTOResponse atualizarStatusTarefa(@RequestParam("status") StatusNotificacaoEnum status,
-                                            @PathVariable Long id);
+    @PatchMapping("/{id}/cancelar")
+    void cancelarTarefa(@PathVariable Long id);
+
+    @PatchMapping("/{id}/reativar")
+    void reativarTarefa(@PathVariable Long id);
 
     @PostMapping("/proximas/notificar")
     void notificarProximasTarefas(@RequestHeader("Authorization") String token);
 
     @PostMapping("/gerar")
-    TarefaDTOResponse gerarTarefaAI(@RequestBody String prompt);
+    List<TarefaDTOResponse> gerarTarefaAI(@RequestBody String prompt);
 }

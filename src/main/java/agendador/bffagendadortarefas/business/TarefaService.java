@@ -39,11 +39,10 @@ public class TarefaService {
         return tarefaClient.atualizarDadosTarefa(tarefaDTO, id);
     }
 
-    public TarefaDTOResponse atualizarStatusTarefa(StatusNotificacaoEnum status, Long id){
-        return tarefaClient.atualizarStatusTarefa(status, id);
-    }
+    public void cancelarTarefa(Long id){ tarefaClient.cancelarTarefa(id); }
+    public void reativarTarefa(Long id){ tarefaClient.reativarTarefa(id); }
 
-    public TarefaDTOResponse gerarTarefaAI(String prompt){
+    public List<TarefaDTOResponse> gerarTarefaAI(String prompt){
         return tarefaClient.gerarTarefaAI(prompt);
     }
 }

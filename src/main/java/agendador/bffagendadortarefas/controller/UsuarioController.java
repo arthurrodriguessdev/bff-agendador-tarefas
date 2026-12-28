@@ -4,6 +4,7 @@ import agendador.bffagendadortarefas.business.UsuarioService;
 import agendador.bffagendadortarefas.business.dto.request.*;
 import agendador.bffagendadortarefas.business.dto.response.*;
 import agendador.bffagendadortarefas.infraestructure.handler.GlobalErrorMessage;
+import agendador.bffagendadortarefas.infraestructure.security.JwtUtil;
 import agendador.bffagendadortarefas.infraestructure.security.SecurityConfig;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -32,6 +33,7 @@ import org.springframework.web.bind.annotation.*;
 )
 public class UsuarioController {
     private final UsuarioService usuarioService;
+    private final JwtUtil jwtUtil;
 
     @Operation(summary = "Cadastrar usuário", description = "Cria uma conta de usuário.")
     @ApiResponses({
@@ -247,6 +249,14 @@ public class UsuarioController {
                 .header(HttpHeaders.SET_COOKIE, accessCookie.toString())
                 .header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
                 .body(response);
+    }
+
+    @GetMapping("/auth/me")
+    public ResponseEntity<AuthenticatedUserResponse> getAuthenticatedUser(@CookieValue("access_token") String accessToken){
+        String userName = jwtUtil.extractName(accessToken);
+        return ResponseEntity.ok().body(
+                new AuthenticatedUserResponse(userName)
+        );
     }
 
     @Operation(summary = "Consultar CEP", description = "Consulta os dados de endereço correspondentes ao CEP informado.")
