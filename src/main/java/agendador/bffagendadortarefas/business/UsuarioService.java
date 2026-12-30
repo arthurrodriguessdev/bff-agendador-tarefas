@@ -30,24 +30,8 @@ public class UsuarioService {
        usuarioClient.deletarUsuario(id);
     }
 
-    public UsuarioDTOResponse atualizarDadosUsuario(UsuarioDTORequest dto, Long id){
-        return usuarioClient.atualizarDadosUsuario(id, dto);
-    }
-
-    public EnderecoDTOResponse atualizarDadosEndereco(Long idEndereco, EnderecoDTORequest enderecoDTO){
-        return usuarioClient.atualizarDadosEndereco(idEndereco, enderecoDTO);
-    }
-
-    public TelefoneDTOResponse atualizarDadosTelefone(Long idTelefone, TelefoneDTORequest telefoneDTO){
-        return usuarioClient.atualizarDadosTelefone(idTelefone, telefoneDTO);
-    }
-
-    public EnderecoDTOResponse cadastrarEndereco(EnderecoDTORequest enderecoDTO){
-        return usuarioClient.cadastrarEndereco(enderecoDTO);
-    }
-
-    public TelefoneDTOResponse cadastrarTelefone(TelefoneDTORequest telefoneDTO){
-       return usuarioClient.cadastrarTelefone(telefoneDTO);
+    public UsuarioDTOResponse atualizarDadosUsuario(UsuarioDTORequest usuarioDTORequest, Long id){
+        return usuarioClient.atualizarDadosUsuario(id, usuarioDTORequest);
     }
 
     public TokenDTOResponse login(LoginDTORequest loginDTO){
@@ -60,10 +44,6 @@ public class UsuarioService {
 
     public ValidateAuthenticationDTOResponse validateAuthentication(){
         return usuarioClient.validateAuthentication();
-    }
-
-    public ViaCepDTO buscarDadosCep(String cep){
-        return usuarioClient.buscarDadosCep(cep);
     }
 
     public ResponseCookie criarCookieAccessToken(String accessToken){

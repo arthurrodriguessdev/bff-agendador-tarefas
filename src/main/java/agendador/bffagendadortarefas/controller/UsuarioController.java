@@ -129,72 +129,6 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.atualizarDadosUsuario(usuarioDto, id));
     }
 
-    @Operation(summary = "Atualizar endereço", description = "Atualiza o endereço identificado pelo ID. Requer autenticação.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Endereço atualizado"),
-            @ApiResponse(responseCode = "400", description = "Dados do endereço inválidos"),
-            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
-            @ApiResponse(responseCode = "403", description = "Acesso negado"),
-            @ApiResponse(responseCode = "404", description = "Endereço não encontrado"),
-            @ApiResponse(responseCode = "500", description = "Erro interno")
-    })
-    @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
-    @PutMapping("/enderecos/{id}")
-    public ResponseEntity<EnderecoDTOResponse> atualizarDadosEndereco(
-            @Parameter(description = "Identificador do endereço", example = "1")
-            @PathVariable Long id,
-            @RequestBody EnderecoDTORequest enderecoDTO){
-        return ResponseEntity.ok(usuarioService.atualizarDadosEndereco(id, enderecoDTO));
-    }
-
-    @Operation(summary = "Atualizar telefone", description = "Atualiza o telefone identificado pelo ID. Requer autenticação.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Telefone atualizado"),
-            @ApiResponse(responseCode = "400", description = "Dados do telefone inválidos"),
-            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
-            @ApiResponse(responseCode = "403", description = "Acesso negado"),
-            @ApiResponse(responseCode = "404", description = "Telefone não encontrado"),
-            @ApiResponse(responseCode = "500", description = "Erro interno")
-    })
-    @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
-    @PutMapping("/telefones/{id}")
-    public ResponseEntity<TelefoneDTOResponse> atualizarDadosTelefone(
-            @Parameter(description = "Identificador do telefone", example = "1")
-            @PathVariable Long id,
-            @RequestBody TelefoneDTORequest telefoneDTO){
-        return ResponseEntity.ok(usuarioService.atualizarDadosTelefone(id, telefoneDTO));
-    }
-
-    @Operation(summary = "Cadastrar endereço", description = "Adiciona um endereço ao usuário autenticado.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Endereço cadastrado"),
-            @ApiResponse(responseCode = "400", description = "Dados do endereço inválidos"),
-            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
-            @ApiResponse(responseCode = "403", description = "Acesso negado"),
-            @ApiResponse(responseCode = "500", description = "Erro interno")
-    })
-    @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
-    @PostMapping("/enderecos")
-    public ResponseEntity<EnderecoDTOResponse> cadastrarEndereco(
-            @RequestBody EnderecoDTORequest enderecoDTO){
-        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarEndereco(enderecoDTO));
-    }
-
-    @Operation(summary = "Cadastrar telefone", description = "Adiciona um telefone ao usuário autenticado.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Telefone cadastrado"),
-            @ApiResponse(responseCode = "400", description = "Dados do telefone inválidos"),
-            @ApiResponse(responseCode = "401", description = "Token ausente ou inválido"),
-            @ApiResponse(responseCode = "403", description = "Acesso negado"),
-            @ApiResponse(responseCode = "500", description = "Erro interno")
-    })
-    @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
-    @PostMapping("/telefones")
-    public ResponseEntity<TelefoneDTOResponse> cadastrarTelefone(
-            @RequestBody TelefoneDTORequest telefoneDTO){
-        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarTelefone(telefoneDTO));
-    }
-
     @Operation(summary = "Autenticar usuário", description = "Valida as credenciais e retorna o token de acesso.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Token emitido"),
@@ -257,18 +191,5 @@ public class UsuarioController {
         return ResponseEntity.ok().body(
                 new AuthenticatedUserResponse(userName)
         );
-    }
-
-    @Operation(summary = "Consultar CEP", description = "Consulta os dados de endereço correspondentes ao CEP informado.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Dados do CEP retornados"),
-            @ApiResponse(responseCode = "400", description = "CEP não informado ou inválido"),
-            @ApiResponse(responseCode = "500", description = "Falha ao consultar o serviço de CEP")
-    })
-    @GetMapping("/enderecos/cep")
-    public ResponseEntity<ViaCepDTO> buscarDadosCep(
-            @Parameter(description = "CEP a consultar", example = "01001000", required = true)
-            @RequestParam String cep){
-        return ResponseEntity.ok(usuarioService.buscarDadosCep(cep));
     }
 }

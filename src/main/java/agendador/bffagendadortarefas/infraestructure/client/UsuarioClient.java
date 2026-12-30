@@ -23,28 +23,11 @@ public interface UsuarioClient {
     UsuarioDTOResponse atualizarDadosUsuario(@PathVariable Long id,
                                              @RequestBody UsuarioDTORequest usuarioDto);
 
-    @PutMapping("/usuarios/enderecos/{id}")
-    EnderecoDTOResponse atualizarDadosEndereco(@PathVariable Long id,
-                                               @RequestBody EnderecoDTORequest enderecoDTO);
-
-    @PutMapping("/usuarios/telefones/{id}")
-    TelefoneDTOResponse atualizarDadosTelefone(@PathVariable Long id,
-                                               @RequestBody TelefoneDTORequest telefoneDTO);
-
-    @PostMapping("/usuarios/enderecos")
-    EnderecoDTOResponse cadastrarEndereco(@RequestBody EnderecoDTORequest enderecoDTO);
-
-    @PostMapping("/usuarios/telefones")
-    TelefoneDTOResponse cadastrarTelefone(@RequestBody TelefoneDTORequest telefoneDTO);
-
     @PostMapping("/usuarios/login")
     TokenDTOResponse login(@RequestBody LoginDTORequest loginDTO);
 
     @PostMapping("/usuarios/auth/refresh")
     TokenDTOResponse refreshToken(@RequestBody RefreshTokenDTORequest refreshTokenDTORequest);
-
-    @GetMapping("/usuarios/enderecos/cep")
-    ViaCepDTO buscarDadosCep(@RequestParam String cep);
 
     @GetMapping("/usuarios/auth/validate")
     ValidateAuthenticationDTOResponse validateAuthentication();
